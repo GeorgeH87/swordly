@@ -1,0 +1,12 @@
+.ov{overflow-y:auto;align-items:flex-start}.ov .box{margin:auto}
+.card.chosen{border-color:var(--gold);background:rgba(80,58,16,.9)}.card.dim{opacity:.4;pointer-events:none}
+.shop{margin-top:20px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;text-align:left}
+.shophead{display:flex;justify-content:space-between;align-items:center;font:900 20px Cinzel,serif;color:#fff;margin-bottom:4px}
+.coin{display:inline-flex;align-items:center;gap:6px;font:800 16px Inter;color:var(--gold)}
+.coin::before{content:"";width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffe9a0,#d99a16);border:1px solid #6b3d08}
+.sgrp{font:800 12px Inter;color:#b9a98c;margin:12px 0 4px}
+.srow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--line)}
+.srow b{display:block;color:#fff;font-size:15px}.srow span{font-size:13px;color:#cdbfa6}
+.srow button{min-height:40px;padding:0 14px;font-size:14px;flex:none;min-width:84px}
+.srow button:disabled{filter:grayscale(1);opacity:.5;cursor:default}
+#nextBtn:disabled{filter:grayscale(1);opacity:.5}

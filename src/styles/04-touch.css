@@ -1,0 +1,7 @@
+#touch{position:fixed;inset:0;z-index:6;pointer-events:none;display:none}
+#joy{position:absolute;width:120px;height:120px;border-radius:50%;border:3px solid rgba(255,255,255,.35);background:rgba(0,0,0,.18);transform:translate(-50%,-50%);display:none}
+#knob{position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px;border-radius:50%;background:rgba(255,255,255,.55)}
+.tb{position:absolute;pointer-events:auto;border-radius:50%;border:3px solid rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;font:800 13px Inter;color:#fff;text-shadow:0 1px 2px #000;touch-action:none}
+#tAtk{width:92px;height:92px;right:max(22px,env(safe-area-inset-right));bottom:calc(34px + env(safe-area-inset-bottom));background:rgba(210,59,42,.8);font-size:15px}
+#tBlk{width:64px;height:64px;right:calc(126px + env(safe-area-inset-right));bottom:calc(30px + env(safe-area-inset-bottom));background:rgba(70,110,170,.8)}
+#tDdg{width:64px;height:64px;right:calc(40px + env(safe-area-inset-right));bottom:calc(140px + env(safe-area-inset-bottom));background:rgba(240,185,58,.85);color:#1a1208;text-shadow:none}

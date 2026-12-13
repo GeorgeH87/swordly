@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Swordly</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<!-- build:css -->
+</head>
+<body>
+<div id="fx"></div><div id="vig"></div>
+<div id="hud">
+  <div class="top" id="topbar" style="display:none">
+    <div class="hpwrap">
+      <div class="hpbar"><div class="hpfill" id="hpfill"></div><div class="hptxt" id="hptxt">100 / 100</div></div>
+      <div class="stats"><span class="coin" id="goldTxt">0</span><span id="armorTxt">Rüstung 0</span><span id="killTxt">Siege 0</span><span id="allyTxt"></span><span id="fortTxt"></span></div>
+    </div>
+    <div class="rcol"><div class="hbtns"><button class="hb" id="muteBtn" aria-label="Ton an oder aus"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="wave" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/><path class="cross" d="M16 9l6 6M22 9l-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button><button class="hb" id="pauseBtn" aria-label="Pause"><svg viewBox="0 0 24 24" width="22" height="22"><rect x="6" y="5" width="4.2" height="14" rx="1" fill="currentColor"/><rect x="13.8" y="5" width="4.2" height="14" rx="1" fill="currentColor"/></svg></button></div>
+    <div class="lvl" id="lvlTxt">Level 1<small id="enemyTxt">Gegner: 0</small></div></div>
+  </div>
+  <div id="banner"><b id="bannerT">Level 1</b><span id="bannerS"></span></div>
+  <div id="toast"></div>
+</div>
+
+<div class="ov on" id="menu"><div class="box">
+  <h1>Swordly</h1>
+  <p>Kämpfe dich mit deinem Schwert durch endlose Arenen. Gegner strömen ständig nach – errichte eine Festung, besetze die Mauern mit Bogenschützen und halte stand.</p>
+  <div class="btns"><button id="playBtn">Kampf beginnen</button><button class="alt" id="rollBtn">Aussehen würfeln</button></div>
+  <div class="help">
+    <div><b>Bewegen</b> WASD / Pfeiltasten · Joystick links</div>
+    <div><b>Angreifen</b> Mausklick / J · Schwert-Taste</div>
+    <div><b>Blocken</b> Rechtsklick / Shift / K · halten</div>
+    <div><b>Ausweichen</b> Leertaste · Rolle-Taste</div>
+    <div><b>Spezialangriffe</b> Q Feuer · E Wirbel · R Frost</div>
+    <div><b>Händler</b> Gold für Helfer, Tempo &amp; Spezialangriffe</div>
+    <div><b>Pause</b> P / Esc · Pause-Knopf oben rechts</div>
+    <div><b>Festung</b> B · Festungs-Knopf: Rückzugsort, Mauern nehmen Schaden</div>
+    <div><b>Nachschub</b> Gegner strömen während des Kampfes nach</div>
+  </div>
+  <p id="best" style="font-size:14px;color:#b9a98c"></p>
+</div></div>
+<div class="ov" id="upg"><div class="box">
+  <h2 id="upgTitle">Level geschafft!</h2>
+  <p id="upgSub">Wähle eine kostenlose Belohnung.</p>
+  <div class="cards" id="cards"></div>
+  <div class="shop"><div class="shophead">Händler<span class="coin" id="shopGold">0</span></div><div id="shopList"></div></div>
+  <div class="btns"><button id="nextBtn" disabled>Belohnung wählen</button></div>
+</div></div>
+<div class="ov" id="pause"><div class="box">
+  <h2>Pause</h2>
+  <p id="pauseInfo"></p>
+  <div class="btns"><button id="resumeBtn">Weiterkämpfen</button><button class="alt" id="muteBtn2"><span class="muteLbl">Ton aus</span></button><button class="alt" id="menuBtn">Zum Hauptmenü</button></div>
+  <p style="font-size:14px;color:#b9a98c">Taste P oder Esc pausiert und setzt fort.</p>
+</div></div>
+<div class="ov" id="over"><div class="box">
+  <h2>Gefallen</h2>
+  <p id="overTxt"></p>
+  <div class="btns"><button id="againBtn">Neuer Kämpfer</button></div>
+</div></div>
+
+<div id="touch"><div id="joy"><div id="knob"></div></div>
+  <div class="tb" id="tAtk">Schwert</div><div class="tb" id="tBlk">Block</div><div class="tb" id="tDdg">Rolle</div>
+</div>
+<div id="abil">
+  <div class="ab" data-k="fire"><span class="k">Q</span>Feuer<div class="cd"></div><div class="cs"></div></div>
+  <div class="ab" data-k="whirl"><span class="k">E</span>Wirbel<div class="cd"></div><div class="cs"></div></div>
+  <div class="ab" data-k="frost"><span class="k">R</span>Frost<div class="cd"></div><div class="cs"></div></div>
+  <div class="ab" data-k="fort"><span class="k">B</span><span class="pr">150 Gold</span>Festung</div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<!-- build:js -->
+</body>
+</html>

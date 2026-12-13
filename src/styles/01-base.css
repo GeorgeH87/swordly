@@ -1,0 +1,35 @@
+/* VOICE: Arena-Kampf, rau und verspielt. IDEA: ein Gladiatoren-Kolosseum aus Sand und Stein.
+   PICTURE: das 3D-Spielfeld selbst. COLOUR: Sand, dunkles Eisen, Bluttrot als Akzent, Gold für Belohnungen.
+   TYPE: Cinzel (gemeißelte Lettern) + Inter. LAYOUT: Vollbild-Spiel, HUD an den Rändern, Overlays mittig. */
+:root{--ink:#f4ead8;--red:#d23b2a;--gold:#f0b93a;--panel:rgba(22,18,14,.86);--line:rgba(244,234,216,.18)}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:#1a1612;color:var(--ink);font:16px/1.45 Inter,system-ui,sans-serif;user-select:none;-webkit-user-select:none;touch-action:none}
+canvas{display:block}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#hud{position:fixed;inset:0;pointer-events:none;z-index:5}
+.top{position:absolute;left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right));top:max(10px,env(safe-area-inset-top));display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.hpwrap{width:min(320px,52vw)}
+.hpbar{height:20px;border-radius:4px;background:rgba(0,0,0,.55);border:2px solid #000;overflow:hidden;position:relative}
+.hpfill{height:100%;width:100%;background:linear-gradient(#ef5b45,#a81f14);transition:width .15s}
+.hptxt{position:absolute;inset:0;font:800 12px/16px Inter;text-align:center;color:#fff;text-shadow:0 1px 2px #000}
+.stats{margin-top:6px;font:600 13px Inter;text-shadow:0 1px 3px #000;display:flex;gap:12px;flex-wrap:wrap}
+.rcol{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.hbtns{display:flex;gap:8px;pointer-events:auto}
+.hb{min-height:0;width:44px;height:44px;padding:0;display:flex;align-items:center;justify-content:center;border-radius:10px;color:#f4ead8;background:rgba(20,16,12,.7);box-shadow:none;border:2px solid rgba(0,0,0,.7)}
+.hb:active{transform:translateY(1px);box-shadow:none}.hb .cross{display:none}.hb.off .cross{display:inline}.hb.off .wave{display:none}
+.lvl{font:900 22px Cinzel,serif;text-align:right;text-shadow:0 2px 4px #000;line-height:1.1}
+.lvl small{display:block;font:600 13px Inter}
+#banner{position:absolute;left:0;right:0;top:22%;text-align:center;opacity:0;transition:opacity .4s;text-shadow:0 3px 10px #000}
+#banner b{display:block;font:900 clamp(34px,8vw,64px)/1.05 Cinzel,serif;color:var(--gold)}
+#banner span{font:600 17px Inter}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:4;overflow:hidden}
+.dmg{position:absolute;font:900 20px Inter;color:#fff;text-shadow:0 2px 0 #000,0 0 6px #000;transform:translate(-50%,-50%);white-space:nowrap}
+.ebar{position:absolute;width:46px;height:6px;background:rgba(0,0,0,.6);border:1px solid #000;transform:translate(-50%,-50%)}
+.ebar i{display:block;height:100%;background:#e0412f}
+.ebar.boss{width:110px;height:9px}.ebar.boss i{background:#b02cd6}
+.ename{position:absolute;transform:translate(-50%,-100%);font:700 12px Inter;color:#f0c6ff;text-shadow:0 1px 3px #000;white-space:nowrap}
+#vig{position:fixed;inset:0;pointer-events:none;z-index:3;box-shadow:inset 0 0 120px 40px rgba(200,0,0,.0);transition:box-shadow .25s}
+#toast{position:absolute;left:0;right:0;top:34%;text-align:center;font:800 17px Inter;color:#ffe3a0;text-shadow:0 2px 6px #000,0 0 2px #000;opacity:0;transition:opacity .35s;padding:0 16px}
+.ebar.wall{width:54px;height:6px}.ebar.wall i{background:#d8c49a}
+.ename.t{color:#ffd9a0;font-size:11px}
+#fortTxt{color:#e6d6b0}

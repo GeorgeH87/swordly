@@ -1,0 +1,8 @@
+{
+  "name": "swordly",
+  "compatibility_date": "2026-12-01",
+  // Reine statische Seite: Cloudflare liefert dist/ direkt aus, ohne Worker-Code.
+  "assets": {
+    "directory": "./dist"
+  }
+}
