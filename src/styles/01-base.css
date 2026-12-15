@@ -32,4 +32,7 @@ canvas{display:block}
 #toast{position:absolute;left:0;right:0;top:34%;text-align:center;font:800 17px Inter;color:#ffe3a0;text-shadow:0 2px 6px #000,0 0 2px #000;opacity:0;transition:opacity .35s;padding:0 16px}
 .ebar.wall{width:54px;height:6px}.ebar.wall i{background:#d8c49a}
 .ename.t{color:#ffd9a0;font-size:11px}
+.ename.bomb{color:#fff;background:#c4260f;border:2px solid #000;border-radius:99px;padding:1px 8px;font:900 13px Inter;text-shadow:none;box-shadow:0 0 10px rgba(255,90,20,.85)}
+.ename.bomb.hot{background:#ffd23a;color:#1a0a00;font-size:15px;animation:bombpulse .3s ease-in-out infinite alternate}
+@keyframes bombpulse{to{transform:translate(-50%,-100%) scale(1.2)}}
 #fortTxt{color:#e6d6b0}

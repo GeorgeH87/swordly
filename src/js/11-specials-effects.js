@@ -17,7 +17,7 @@ function castFrost(){play('frost');const e=P.e,l=P.ab.frost,r=5.5+l;
   for(let i=0;i<20;i++){const a=i/20*Math.PI*2;sparks(new V3(e.pos.x+Math.sin(a)*2,0.4,e.pos.z+Math.cos(a)*2),0xbff0ff,1);}
   for(const t of enemies){if(t.dead||t.spawnT<1)continue;if(Math.hypot(t.pos.x-e.pos.x,t.pos.z-e.pos.z)<=r+t.radius){applyDamage(t,8+6*l+level,e.pos,4);t.slow=2.5+l;}}
   shake=0.2;e.atk={...playerAtk(),strike:0.15,rec:0.2,cd:0};e.state='strike';e.stateT=0;}
-function tryAbility(k){if(k==='fort'){tryBuildFort();return;}const e=P.e;if(state!=='play'||e.dead||P.ab[k]<=0||P.abCd[k]>0||P.dodgeT>0||P.spinT>0)return;
+function tryAbility(k){if(k==='fort'){tryBuildFort();return;}if(k==='blade'){cycleBlade();return;}const e=P.e;if(state!=='play'||e.dead||P.ab[k]<=0||P.abCd[k]>0||P.dodgeT>0||P.spinT>0)return;
   if(k==='fire')castFire();else if(k==='whirl')castWhirl();else castFrost();P.abCd[k]=ABIL[k].cd[P.ab[k]];}
 function updateSpecials(dt){
   for(const f of fires){f.t-=dt;f.tick-=dt;const fade=Math.min(1,f.t);
@@ -45,7 +45,7 @@ let slashIdx=0;
 function addSlash(e,reach,arc){
   const r=Math.round(reach*4)/4,a=Math.round(arc*10)/10,k=r+'_'+a;let geo=slashGeo.get(k);
   if(!geo){geo=new THREE.RingGeometry(0.5,r,24,1,-Math.PI/2-a/2,a);slashGeo.set(k,geo);}
-  const s=slashPool[slashIdx++%slashPool.length];s.m.geometry=geo;s.m.material.color.setHex(e.isPlayer?0xffffff:e.ally?0x9dffb5:0xff6a4a);
+  const s=slashPool[slashIdx++%slashPool.length];s.m.geometry=geo;s.m.material.color.setHex(e.isPlayer?(P.bladeSel?BLADES[P.bladeSel].c:0xffffff):e.ally?0x9dffb5:0xff6a4a);
   s.g.position.set(e.pos.x,1.0*e.scale,e.pos.z);s.g.rotation.y=e.facing;s.g.visible=true;s.t=0.16;s.m.material.opacity=0.45;
 }
 const sparkMats={},sparkPool=[];let sparkIdx=0;

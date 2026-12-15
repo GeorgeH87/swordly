@@ -76,6 +76,8 @@ function updateMisc(dt){
   orbs=orbs.filter(o=>!o.used);
   for(const s of sparkPool){if(s.l<=0)continue;s.l-=dt;if(s.l<=0){s.m.visible=false;continue;}s.v.y-=14*dt;s.m.position.addScaledVector(s.v,dt);s.m.rotation.x+=dt*8;if(s.m.position.y<0.04){s.m.position.y=0.04;s.v.multiplyScalar(0.5);}}
   for(const s of slashPool){if(s.t<=0)continue;s.t-=dt;s.m.material.opacity=Math.max(0,s.t/0.16)*0.45;if(s.t<=0)s.g.visible=false;}
+  for(const b of bolts){b.t-=dt;b.l.material.opacity=Math.max(0,b.t/0.22);if(b.t<=0){scene.remove(b.l);b.l.geometry.dispose();b.l.material.dispose();}}
+  bolts=bolts.filter(b=>b.t>0);updateLoot(dt);
   enemies=enemies.filter(e=>!e.gone);allies=allies.filter(a=>!a.gone);
 }
 const pv=new V3();
@@ -90,7 +92,7 @@ function updateOverlay(dt){
   $('goldTxt').textContent=P.gold;const na=allies.filter(a=>!a.dead).length;$('allyTxt').textContent=na?'Soldaten '+na+' / '+MAX_ALLIES:'';
   let anyAb=false;document.querySelectorAll('.ab').forEach(b=>{const k=b.dataset.k,l=P.ab[k];b.classList.toggle('on',l>0);if(!l)return;anyAb=true;
     const cd=Math.max(0,P.abCd[k]),mx=ABIL[k].cd[l];b.querySelector('.cd').style.height=(cd/mx*100)+'%';b.querySelector('.cs').textContent=cd>0?Math.ceil(cd):'';});
-  $('abil').style.display=(anyAb||!fort.on)?'flex':'none';
+  updateBladeHud();$('abil').style.display=(anyAb||!fort.on||bladeAny())?'flex':'none';
   const pe=P.e;$('hpfill').style.width=Math.max(0,pe.hp/pe.maxHp*100)+'%';$('hptxt').textContent=Math.max(0,Math.ceil(pe.hp))+' / '+pe.maxHp;
   $('armorTxt').textContent='Rüstung '+pe.armor+' ('+Math.round(pe.armor/(pe.armor+30)*100)+'% Schutz)';$('killTxt').textContent='Siege '+kills;
   $('lvlTxt').firstChild.textContent='Level '+level;const inc=wave.left+wave.pend.reduce((s,p)=>s+p.n,0);$('enemyTxt').textContent='Gegner: '+enemies.filter(e=>!e.dead).length+(inc?' · Nachschub '+inc:'');updateFortOverlay();

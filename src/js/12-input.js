@@ -1,6 +1,6 @@
 // ===== Input
 const keys={};let mouseBlock=false,touchBlock=false,wantDodge=false;
-addEventListener('keydown',e=>{keys[e.code]=true;if((e.code==='KeyP'||e.code==='Escape')&&!e.repeat&&(state==='play'||state==='pause')){togglePause();return;}if(state!=='play')return;if(e.code==='Space'){wantDodge=true;e.preventDefault();}if(e.code==='KeyJ')P.buffer=0.25;if(e.code==='KeyB'&&!e.repeat)tryBuildFort();
+addEventListener('keydown',e=>{keys[e.code]=true;if((e.code==='KeyP'||e.code==='Escape')&&!e.repeat&&(state==='play'||state==='pause')){togglePause();return;}if(state!=='play')return;if(e.code==='Space'){wantDodge=true;e.preventDefault();}if(e.code==='KeyJ')P.buffer=0.25;if(e.code==='KeyB'&&!e.repeat)tryBuildFort();if((e.code==='KeyF'||e.code==='Digit4')&&!e.repeat)cycleBlade();
   const ab={KeyQ:'fire',Digit1:'fire',KeyE:'whirl',Digit2:'whirl',KeyR:'frost',Digit3:'frost'}[e.code];if(ab&&!e.repeat)tryAbility(ab);});
 document.querySelectorAll('.ab').forEach(b=>b.addEventListener('pointerdown',ev=>{ev.stopPropagation();ev.preventDefault();tryAbility(b.dataset.k);}));
 addEventListener('keyup',e=>{keys[e.code]=false;});

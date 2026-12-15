@@ -11,12 +11,12 @@ function resolveStrike(e){
   const a=e.atk;if(e.ranged){fireArrow(e);return;}
   if(e.wallSeg!=null){const ws=e.wallSeg;e.wallSeg=null;addSlash(e,a.range*Math.sqrt(e.scale),a.arc||0.8);play(e.heavy?'heavy':'swing',e.pos,0.05);fortDamage(ws,a.dmg*((e.T&&e.T.siege)||1.5),e.pos);return;}
   const fr=e.isPlayer||e.ally;const targets=fr?enemies:[P.e,...allies].filter(t=>t.post==null);const fv=fwd(e);const reach=a.range*(e.isPlayer?1:Math.sqrt(e.scale));
-  addSlash(e,reach,a.arc||0.8);play(e.heavy&&!e.isPlayer?'heavy':'swing',e.isPlayer?null:e.pos,e.isPlayer?0:0.05);let hit=false;
+  addSlash(e,reach,a.arc||0.8);play(e.heavy&&!e.isPlayer?'heavy':'swing',e.isPlayer?null:e.pos,e.isPlayer?0:0.05);let hit=false;const hits=[];
   for(const t of targets){if(t.dead||t.spawnT<1)continue;const dx=t.pos.x-e.pos.x,dz=t.pos.z-e.pos.z;const d=Math.hypot(dx,dz);
     if(d>reach+t.radius)continue;if(!fr&&fort.on&&wallBetweenSeg(e.pos,t.pos)!=null)continue;const dot=(dx*fv.x+dz*fv.z)/(d||1);
     if(d>0.6&&Math.acos(clamp(dot,-1,1))>a.arc/2+0.15)continue;
-    if(applyDamage(t,a.dmg,e.pos,e.isPlayer?5:(e.heavy?9:5)))hit=true;}
-  if(hit&&e.isPlayer)hitStop=0.05;
+    if(applyDamage(t,a.dmg,e.pos,e.isPlayer?5:(e.heavy?9:5))){hit=true;if(e.isPlayer)hits.push(t);}}
+  if(hit&&e.isPlayer)hitStop=0.05;if(e.isPlayer&&P.bladeSel)bladeEffect(hits);
 }
 function applyDamage(t,amount,src,kbF){
   if(t.dead||t.invuln>0)return false;
@@ -40,9 +40,9 @@ function kill(t){
   t.dead=true;t.deathT=0;t.hp=0;t.state='idle';sparks(new V3(t.pos.x,1,t.pos.z),0x222222,14);if(t.T&&t.T.bomb&&!t.exploded)explode(t);
   play('die',t.isPlayer?null:t.pos,0.05);if(t.isPlayer){overT=1.6;return;}
   if(t.bar)t.bar.remove();if(t.nameEl)t.nameEl.remove();
-  if(t.ally){floatText(new V3(t.pos.x,2.4,t.pos.z),t.name+' gefallen','#ff9a8a',16);return;}
-  kills++;const g=t.boss?40+level*8:4+level*2;P.gold+=g;play('coin',null,0.06);if(env.cur&&env.cur.n==='Römische Arena')play('cheer',null,0.8);floatText(new V3(t.pos.x,2.9*t.scale,t.pos.z),'+'+g+' Gold','#f0b93a',17);
-  if(Math.random()<(t.boss?1:0.22))spawnOrb(t.pos);
+  if(t.ally){if(!(t.T&&t.T.bomb))floatText(new V3(t.pos.x,2.4,t.pos.z),t.name+' gefallen','#ff9a8a',16);return;}
+  kills++;const g=t.boss?60+level*10:6+level*3;P.gold+=g;play('coin',null,0.06);if(env.cur&&env.cur.n==='Römische Arena')play('cheer',null,0.8);floatText(new V3(t.pos.x,2.9*t.scale,t.pos.z),'+'+g+' Gold','#f0b93a',17);
+  if(Math.random()<(t.boss?1:0.28))spawnOrb(t.pos);if(Math.random()<(t.boss?1:0.4))dropCoins(t.pos,t.boss?25+level*5:3+level*2);
 }
 function dot(t,dmg,color){
   if(t.dead||t.spawnT<1)return;dmg=Math.max(1,Math.round(dmg*(1-t.armor/(t.armor+30)*0.5)));t.hp-=dmg;

@@ -25,7 +25,7 @@
 
 <div class="ov on" id="menu"><div class="box">
   <h1>Swordly</h1>
-  <p>Kämpfe dich mit deinem Schwert durch endlose Arenen. Gegner strömen ständig nach – errichte eine Festung, besetze die Mauern mit Bogenschützen und halte stand.</p>
+  <p>Kämpfe dich mit deinem Schwert durch endlose Arenen. Sammle Gold, wirb Mitkämpfer mit besonderen Kräften an, lade dein Schwert mit Feuer, Eis, Zauber oder Blitz auf und halte stand.</p>
   <div class="btns"><button id="playBtn">Kampf beginnen</button><button class="alt" id="rollBtn">Aussehen würfeln</button></div>
   <div class="help">
     <div><b>Bewegen</b> WASD / Pfeiltasten · Joystick links</div>
@@ -33,7 +33,9 @@
     <div><b>Blocken</b> Rechtsklick / Shift / K · halten</div>
     <div><b>Ausweichen</b> Leertaste · Rolle-Taste</div>
     <div><b>Spezialangriffe</b> Q Feuer · E Wirbel · R Frost</div>
-    <div><b>Händler</b> Gold für Helfer, Tempo &amp; Spezialangriffe</div>
+    <div><b>Händler</b> nach Gruppen: Helfer, Schmiede, Training, Festung, Vorräte</div>
+    <div><b>Schwertkräfte</b> F / 4 · Klingen-Knopf: Feuer, Eis, Zauber, Blitz wechseln – Ladungen begrenzt</div>
+    <div><b>Gold</b> Münzen aufsammeln, Schatztruhe in jeder Arena finden</div>
     <div><b>Pause</b> P / Esc · Pause-Knopf oben rechts</div>
     <div><b>Festung</b> B · Festungs-Knopf: Rückzugsort, Mauern nehmen Schaden</div>
     <div><b>Nachschub</b> Gegner strömen während des Kampfes nach</div>
@@ -44,7 +46,7 @@
   <h2 id="upgTitle">Level geschafft!</h2>
   <p id="upgSub">Wähle eine kostenlose Belohnung.</p>
   <div class="cards" id="cards"></div>
-  <div class="shop"><div class="shophead">Händler<span class="coin" id="shopGold">0</span></div><div id="shopList"></div></div>
+  <div class="shop"><div class="shophead">Händler<span class="coin" id="shopGold">0</span></div><div class="stabs" id="shopTabs"></div><div id="shopList"></div></div>
   <div class="btns"><button id="nextBtn" disabled>Belohnung wählen</button></div>
 </div></div>
 <div class="ov" id="pause"><div class="box">
@@ -66,6 +68,7 @@
   <div class="ab" data-k="fire"><span class="k">Q</span>Feuer<div class="cd"></div><div class="cs"></div></div>
   <div class="ab" data-k="whirl"><span class="k">E</span>Wirbel<div class="cd"></div><div class="cs"></div></div>
   <div class="ab" data-k="frost"><span class="k">R</span>Frost<div class="cd"></div><div class="cs"></div></div>
+  <div class="ab" data-k="blade"><span class="k">F</span><span class="pr" id="bladeN"></span><span id="bladeL">Klinge</span></div>
   <div class="ab" data-k="fort"><span class="k">B</span><span class="pr">150 Gold</span>Festung</div>
 </div>
 

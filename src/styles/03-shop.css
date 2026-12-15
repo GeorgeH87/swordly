@@ -10,3 +10,9 @@
 .srow button{min-height:40px;padding:0 14px;font-size:14px;flex:none;min-width:84px}
 .srow button:disabled{filter:grayscale(1);opacity:.5;cursor:default}
 #nextBtn:disabled{filter:grayscale(1);opacity:.5}
+.stabs{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 2px}
+.stab{min-height:38px;padding:0 13px;font:800 13px Inter;border-radius:99px;background:rgba(255,255,255,.07);color:var(--ink);box-shadow:none;border:1px solid var(--line)}
+.stab:active{transform:none;box-shadow:none}
+.stab.on{background:linear-gradient(#ffd56a,#e09a1c);color:#1a1208;border-color:#000}
+.stab i{font-style:normal;display:inline-block;min-width:18px;margin-left:5px;padding:0 5px;border-radius:99px;background:#3ccf6a;color:#06210f;font-size:11px;line-height:17px}
+.stab.on i{background:#1a1208;color:#ffd56a}

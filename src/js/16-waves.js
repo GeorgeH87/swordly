@@ -8,7 +8,7 @@ function spawnGroup(x,z,n){for(let i=0;i<n;i++){const e=makeEnemy(level,false);c
   e.spawnT=-i*0.22;e.fig.root.visible=false;enemies.push(e);noteType(e);}}
 function updateWaves(dt){const alive=enemies.filter(e=>!e.dead).length;
   if(wave.left>0){wave.t-=dt;if(alive<=2)wave.t=Math.min(wave.t,2.5);
-    if(wave.t<=0&&alive<24){const n=Math.min(wave.left,randi(2,3+Math.floor(level/3)));wave.left-=n;wave.t=Math.max(5,rand(8.5,11)-level*0.3);let x=0,z=R-1.4;
+    if(wave.t<=0&&alive<30){const n=Math.min(wave.left,randi(3,4+Math.floor(level/3)));wave.left-=n;wave.t=Math.max(5,rand(8.5,11)-level*0.3);let x=0,z=R-1.4;
       for(let k=0;k<25;k++){const a=rand(0,Math.PI*2);x=Math.sin(a)*(R-1.4);z=Math.cos(a)*(R-1.4);if(Math.hypot(x-P.e.pos.x,z-P.e.pos.z)>7&&(!fort.on||Math.hypot(x-fort.x,z-fort.z)>FT.rOut+2.5))break;}
       wave.pend.push({x,z,n,t:1.8,g:waveMarker(x,z)});play('horn');toast('Verstärkung naht! +'+n+' Gegner');}}
   const k=performance.now()/1000;
@@ -19,7 +19,7 @@ function updateWaves(dt){const alive=enemies.filter(e=>!e.dead).length;
 function startLevel(n){
   clearField();level=n;const th=applyTheme();const boss=n%5===0;
   const na=allies.filter(a=>!a.dead).length;
-  const total=boss?3+Math.floor(n/2)+Math.floor(na*0.5):Math.min(4+Math.floor(n*1.3)+Math.floor(na*0.6),44);
+  const total=boss?4+Math.floor(n/1.8)+Math.floor(na*0.5):Math.min(6+Math.floor(n*1.7)+Math.floor(na*0.5),56);
   const init=Math.min(total,Math.max(3,Math.ceil(total*0.45)));
   for(let i=0;i<init;i++){const e=makeEnemy(n,boss&&i===0);let x,z,tries=0;
     do{const a=rand(0,Math.PI*2),r=rand(R*0.5,R*0.88);x=Math.sin(a)*r;z=Math.cos(a)*r;tries++;}
@@ -28,7 +28,7 @@ function startLevel(n){
   wave={left:total-init,t:7,pend:[]};
   allies.forEach((a,i)=>{scaleAlly(a);a.kb.set(0,0,0);a.slow=0;a.state='idle';if(a.post!=null)return;
     a.pos.set(P.e.pos.x+(i%5-2)*1.3,0,P.e.pos.z+2+Math.floor(i/5)*1.3);clampArena(a.pos);if(fort.on)fortCollide(a,true);});
-  assignPosts();
+  assignPosts();spawnChest();if(n<=2)toast('Irgendwo in der Arena steht eine Schatztruhe – hol sie dir!');
   const bossE=enemies.find(e=>e.boss);banner('Level '+n,bossE?'Boss: '+bossE.name:th.n+' · '+total+' Gegner');clearT=-1;state='play';
   if(SFX.ctx){setAmbSound(env.cur);setTimeout(()=>play(bossE?'boss':'horn'),300);}
 }
@@ -40,6 +40,7 @@ function updateEnemy(e,dt){
     if(e.spawnT>=1){e.pos.y=0;e.bar.style.display='';if(e.nameEl)e.nameEl.style.display='';}
     e.facing=Math.atan2(P.e.pos.x-e.pos.x,P.e.pos.z-e.pos.z);animate(e,dt);return;}
   if(e.post!=null){updatePosted(e,dt);return;}
+  if(e.bombT!=null){tickBomber(e,dt);if(e.bombT<=0){explode(e);kill(e);animate(e,dt);return;}}
   const ts=e.slow>0?0.45:1;e.slow=(e.slow||0)-dt;dt*=ts;
   e.cd-=dt;e.stagger-=dt;e.flash-=dt;
   if(e.fuse>0){e.fuse-=dt;if(((e.fuse*12)|0)%2)e.flash=0.04;e.vel.multiplyScalar(Math.exp(-10*dt));e.pos.addScaledVector(e.vel,dt);e.move=0;
@@ -76,19 +77,19 @@ function updateEnemy(e,dt){
     const turn=e.stagger>0?0:e.state==='wind'?(e.ally?6:2.2):e.state==='idle'?8:0.5;e.facing+=angDiff(e.facing,fa)*Math.min(1,dt*turn);
     e.tgtP=foe.isPlayer&&!siege;
     if(e.stagger<=0&&e.state==='idle'){
-      const wm=e.ally?1:e.windMul,mk=cdx=>({...e.W,dmg:e.W.dmg*e.dmgMul,wind:e.W.wind*wm,cd:e.W.cd+cdx});
+      const wm=e.ally?(e.raged?0.6:1):e.windMul,mk=cdx=>({...e.W,dmg:e.W.dmg*e.dmgMul,wind:e.W.wind*wm,cd:e.W.cd+cdx});
       if(Math.random()<dt*0.4)e.strafe*=-1;
       if(siege){if(mdist>0.4){mx=nx;mz=nz;}
-        if(mdist<1.0&&e.cd<=0){if(e.T&&e.T.bomb){e.fuse=0.75;play('fuse',e.pos);}else{startAttack(e,mk(rand(0.3,0.9)));e.wallSeg=siege.i;}}}
+        if(mdist<1.0&&e.cd<=0){if(e.T&&e.T.bomb){/* Kamikaze wartet an der Mauer auf seinen Countdown */}else{startAttack(e,mk(rand(0.3,0.9)));e.wallSeg=siege.i;}}}
       else if(e.ranged){const archers=e.ally?0:enemies.filter(o=>!o.dead&&o.ranged&&o.state==='wind').length,far=e.k==='staff'?10:11,near=e.k==='staff'?6:6.5;
         if(dist>far){mx=nx;mz=nz;}else if(dist<near){mx=-fnx;mz=-fnz;}else{mx=-fnz*e.strafe*0.5;mz=fnx*e.strafe*0.5;}
         if(e.cd<=0&&dist<14&&archers<3){startAttack(e,mk(e.ally?rand(0.3,0.8):rand(0.8,2)));e.wallSeg=null;}}
       else{
         const melee=(e.ally||!foe.isPlayer)?0:enemies.filter(o=>!o.dead&&!o.ranged&&o.tgtP&&(o.state==='wind'||o.state==='strike')).length;
-        const tokens=e.ally?99:Math.min(4,1+Math.floor(level/3)),canAtk=melee<tokens,want=e.W.range*Math.sqrt(e.scale)*0.8;
+        const tokens=e.ally?99:Math.min(3,1+Math.floor(level/4)),canAtk=melee<tokens,want=e.W.range*Math.sqrt(e.scale)*0.8;
         const blocked=!e.ally&&fOn&&wallBetweenSeg(e.pos,foe.pos)!=null;
-        if(e.T&&e.T.bomb){if(dist<=1.8&&!blocked){e.fuse=0.75;play('fuse',e.pos);}else{mx=nx;mz=nz;}}
-        else if(!blocked&&dist<=want+0.3&&e.cd<=0&&canAtk){startAttack(e,mk(e.ally?rand(0.2,0.6):rand(0.5,1.5)*Math.max(0.35,1-level*0.05)));e.wallSeg=null;}
+        if(e.T&&e.T.bomb){if(e.ally){if(dist<=1.8){e.fuse=1.0;play('fuse',e.pos);}else{mx=nx;mz=nz;}}else if(dist>1.1||blocked){mx=nx;mz=nz;}}
+        else if(!blocked&&dist<=want+0.3&&e.cd<=0&&canAtk){startAttack(e,mk(e.ally?rand(0.2,0.6):rand(0.5,1.5)*Math.max(0.45,1-level*0.035)));e.wallSeg=null;}
         else if(routed){if(mdist>0.3){mx=nx;mz=nz;}}
         else if(dist>want&&(canAtk||dist>4.5)){mx=nx;mz=nz;}
         else{mx=-fnz*e.strafe*0.55;mz=fnx*e.strafe*0.55;if(dist<3){mx-=fnx*0.5;mz-=fnz*0.5;}}

@@ -42,6 +42,8 @@ Die JS-Module teilen sich **einen gemeinsamen Scope**: Der Build fügt sie in ei
 | `13-update` | Update-Logik pro Frame |
 | `14-enemy-types` | Gegnertypen |
 | `15-fortress` | Festung |
+| `15a-blades` | Schwertkräfte (Feuer, Eis, Zauber, Blitz) |
+| `15b-loot` | Beute: Münzen, Schatztruhen |
 | `16-waves` | Nachschub-Wellen |
 | `17-level-flow` | Level-Ablauf, Händler |
 | `18-audio` | Synthetischer Ton (Web Audio) |

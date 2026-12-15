@@ -46,10 +46,15 @@ const SOUNDS={
   crumble:v=>{noise(1.3,0.6*v,{type:'lowpass',f:700,fEnd:110,a:0.02});tone(58,0.9,'sine',0.5*v,{slide:28});for(let i=0;i<5;i++)noise(0.06,0.25*v,{type:'bandpass',f:rand(300,900),delay:rand(0.1,0.9)});},
   boom:v=>{noise(1.0,0.85*v,{type:'lowpass',f:1400,fEnd:70,a:0.004});tone(68,0.8,'sine',0.75*v,{slide:26});},
   fuse:v=>noise(0.7,0.14*v,{type:'highpass',f:3800,a:0.02}),
+  tick:v=>tone(1250,0.06,'square',0.05*v,{lp:3000}),
+  tickhot:v=>{tone(1900,0.07,'square',0.09*v,{lp:4000});tone(1900,0.07,'square',0.09*v,{lp:4000,delay:0.16});},
   magic:v=>{tone(520,0.32,'triangle',0.16*v,{slide:1050});tone(780,0.3,'sine',0.1*v,{slide:1400,delay:0.05});},
   rage:v=>{tone(105,0.55,'sawtooth',0.2*v,{slide:230,lp:900});noise(0.3,0.25*v,{type:'lowpass',f:500});},
   build:()=>{for(let i=0;i<6;i++){tone(95+i*6,0.18,'sine',0.4,{slide:50,delay:i*0.15});noise(0.12,0.3,{type:'lowpass',f:520,delay:i*0.15});}},
   click:()=>tone(660,0.05,'square',0.05,{lp:3000}),
+  zap:v=>{noise(0.12,0.45*v,{type:'highpass',f:2500});tone(1400,0.12,'square',0.06*v,{slide:300});},
+  ignite:v=>noise(0.25,0.3*v,{type:'lowpass',f:1600,fEnd:400,a:0.02}),
+  chill:v=>{tone(2600,0.18,'sine',0.08*v);noise(0.15,0.15*v,{type:'highpass',f:5000});},
   buy:()=>{tone(784,0.08,'square',0.06,{lp:4000});tone(1175,0.08,'square',0.06,{delay:0.07,lp:4000});tone(1568,0.25,'square',0.06,{delay:0.14,lp:4000});},
   recruit:()=>{tone(196,0.35,'sawtooth',0.12,{lp:900,a:0.05});tone(294,0.45,'sawtooth',0.1,{lp:900,a:0.05,delay:0.18});SOUNDS.buy();}
 };

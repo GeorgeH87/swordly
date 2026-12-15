@@ -23,7 +23,7 @@ function animate(e,dt){
   L(f.body.rotation,'x',e.stagger>0?-0.3:(e.dodging?0.5:0),16);
   f.body.position.y-=e.dodging?0.25:0;
   if(f.capePivot)L(f.capePivot.rotation,'x',0.08+s*0.55+Math.sin(e.walkT*0.5)*0.05,6);
-  if(e.flash>0)f.stick.emissive.setScalar(1);else if(e.slow>0)f.stick.emissive.setRGB(0.15,0.45,1);else if(e.burn>0)f.stick.emissive.setRGB(0.9,0.3,0);else if(e.raged)f.stick.emissive.setRGB(0.55,0.04,0);else f.stick.emissive.setScalar(0);
+  if(e.flash>0)f.stick.emissive.setScalar(1);else if(e.slow>0)f.stick.emissive.setRGB(0.15,0.45,1);else if(e.burn>0)f.stick.emissive.setRGB(0.9,0.3,0);else if(e.raged)f.stick.emissive.setRGB(0.55,0.04,0);else if(e.bombT!=null)f.stick.emissive.setRGB(0.7,0.18,0);else f.stick.emissive.setScalar(0);
   f.root.rotation.y=e.facing;
   if(!e.isPlayer&&!e.ally){const wind=e.state==='wind';f.ring.material.color.setHex(wind?0xff2a1a:0x000000);f.ring.material.opacity=wind?0.85:0.3;
     const sc=wind?1+e.stateT/e.atk.wind*0.6:1;f.ring.scale.setScalar(sc);}
