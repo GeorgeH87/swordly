@@ -7,10 +7,10 @@ function updatePlayer(dt){
   const inp=moveInput();
   e.blocking=(keys.ShiftLeft||keys.ShiftRight||keys.KeyK||mouseBlock||touchBlock)&&e.state==='idle'&&P.dodgeT<=0;
   if(wantDodge&&P.dodgeCd<=0){wantDodge=false;const f=fwd(e);if(inp.l>0.2)P.dodgeDir.set(inp.x/inp.l,0,inp.z/inp.l);else P.dodgeDir.set(f.x,0,f.z);
-    play('dodge');P.dodgeT=0.26;e.invuln=0.32;P.dodgeCd=0.7;e.state='idle';e.facing=Math.atan2(P.dodgeDir.x,P.dodgeDir.z);sparks(new V3(e.pos.x,0.2,e.pos.z),0xd8c8a8,6);}
+    play('dodge');P.dodgeT=0.26;e.invuln=0.32;P.dodgeCd=hasRelic('sturm')?0.35:0.7;relicDodgeStart();e.state='idle';e.facing=Math.atan2(P.dodgeDir.x,P.dodgeDir.z);sparks(new V3(e.pos.x,0.2,e.pos.z),0xd8c8a8,6);}
   wantDodge=false;
   let tv;
-  if(P.dodgeT>0){P.dodgeT-=dt;tv=P.dodgeDir.clone().multiplyScalar(13);e.vel.copy(tv);}
+  if(P.dodgeT>0){P.dodgeT-=dt;tv=P.dodgeDir.clone().multiplyScalar(13);e.vel.copy(tv);relicDodge(dt);}
   else{const atk=e.state==='wind'||e.state==='strike';const sp=5.3*P.spd*(e.blocking?0.4:1)*(atk?0.3:1);tv=new V3(inp.x*sp,0,inp.z*sp);e.vel.lerp(tv,Math.min(1,dt*14));}
   e.dodging=P.dodgeT>0;
   if(P.spinT>0){const before=0.5-P.spinT;P.spinT-=dt;const now=0.5-P.spinT;e.facing+=dt*26;e.blocking=false;
@@ -67,7 +67,7 @@ function updateMisc(dt){
   for(const a of arrows){_ap.copy(a.m.position);a.m.position.addScaledVector(a.v,dt);a.life-=dt;if(a.magic&&Math.random()<0.5)sparks(a.m.position,0xc070ff,1);
     if(a.team==='enemy'&&fort.on){const ws=wallBetweenSeg(_ap,a.m.position);if(ws!=null){fortDamage(ws,a.dmg*0.8,_ap);a.life=0;}}
     const tg=a.team==='ally'?enemies:[P.e,...allies];
-    for(const t of tg){if(a.life<=0||t.dead||t.spawnT<1||t.post!=null)continue;if(Math.hypot(a.m.position.x-t.pos.x,a.m.position.z-t.pos.z)<t.radius+0.15){applyDamage(t,a.dmg,a.m.position.clone().sub(a.v.clone().multiplyScalar(0.1)),3);a.life=0;}}
+    for(const t of tg){if(a.life<=0||t.dead||t.spawnT<1||t.post!=null)continue;if(Math.hypot(a.m.position.x-t.pos.x,a.m.position.z-t.pos.z)<t.radius+0.15){applyDamage(t,a.dmg,a.m.position.clone().sub(a.v.clone().multiplyScalar(0.1)),3,a.by);a.life=0;}}
     if(Math.hypot(a.m.position.x,a.m.position.z)>R+1)a.life=0;if(a.life<=0)scene.remove(a.m);}
   arrows=arrows.filter(a=>a.life>0);
   for(const o of orbs){o.t+=dt;o.m.position.y=0.5+Math.sin(o.t*4)*0.12;o.m.rotation.y+=dt*2;

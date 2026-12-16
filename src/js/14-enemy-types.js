@@ -40,7 +40,7 @@ function toast(t){toastQ.push(t);if(toastQ.length>4)toastQ.shift();}
 function updateToast(dt){toastT-=dt;if(toastT>0)return;const el=$('toast');if(toastQ.length){el.textContent=toastQ.shift();el.style.opacity=1;toastT=2.6;}else el.style.opacity=0;}
 const orbMat=new THREE.MeshBasicMaterial({color:0xc070ff,toneMapped:false});
 function fireOrb(e){play('magic',e.pos,0.05);const w=new THREE.Group();const m=new THREE.Mesh(G.orb,orbMat);m.scale.setScalar(0.75);w.add(m);
-  const fv=fwd(e);w.position.set(e.pos.x+fv.x*0.6,1.5*e.scale,e.pos.z+fv.z*0.6);scene.add(w);arrows.push({m:w,v:new V3(fv.x*9.5,0,fv.z*9.5),dmg:e.atk.dmg,life:2,team:e.ally?'ally':'enemy',magic:true});}
+  const fv=fwd(e);w.position.set(e.pos.x+fv.x*0.6,1.5*e.scale,e.pos.z+fv.z*0.6);scene.add(w);arrows.push({m:w,v:new V3(fv.x*9.5,0,fv.z*9.5),dmg:e.atk.dmg,life:2,team:e.ally?'ally':'enemy',magic:true,by:e});}
 function shamanHeal(e,dt){e.healCd=(e.healCd??rand(2,4))-dt;if(e.healCd>0)return;e.healCd=e.ally?4.5:5.5;let n=0;
   for(const o of (e.ally?[P.e,...allies]:enemies)){if(o===e||o.dead||o.spawnT<1||o.hp>=o.maxHp)continue;if(Math.hypot(o.pos.x-e.pos.x,o.pos.z-e.pos.z)>6.5)continue;
     const h=Math.max(1,Math.round(o.maxHp*(o.isPlayer?0.1:0.14)));o.hp=Math.min(o.maxHp,o.hp+h);floatText(new V3(o.pos.x,2.2*o.scale,o.pos.z),'+'+h,'#8dff9a',15);sparks(new V3(o.pos.x,1.2,o.pos.z),0x5dff8a,5);n++;}

@@ -2,7 +2,7 @@
 let bannerTO;
 function banner(t,s){$('bannerT').textContent=t;$('bannerS').textContent=s||'';const b=$('banner');b.style.opacity=1;clearTimeout(bannerTO);bannerTO=setTimeout(()=>b.style.opacity=0,2200);}
 function clearField(){for(const e of enemies){scene.remove(e.fig.root);e.bar&&e.bar.remove();e.nameEl&&e.nameEl.remove();}enemies=[];
-  for(const a of arrows)scene.remove(a.m);arrows=[];for(const p of wave.pend)scene.remove(p.g);wave={left:0,t:0,pend:[]};for(const f of fires)scene.remove(f.g);fires=[];for(const o of orbs)scene.remove(o.m);orbs=[];clearLoot();for(const b of bolts){scene.remove(b.l);b.l.geometry.dispose();b.l.material.dispose();}bolts=[];}
+  for(const a of arrows)scene.remove(a.m);arrows=[];for(const p of wave.pend)scene.remove(p.g);wave={left:0,t:0,pend:[]};for(const f of fires)scene.remove(f.g);fires=[];for(const o of orbs)scene.remove(o.m);orbs=[];clearLoot();for(const b of bolts){scene.remove(b.l);b.l.geometry.dispose();b.l.material.dispose();}bolts=[];clearBossFx();}
 function startLevelOld(n){
   clearField();level=n;const th=applyTheme();const boss=n%5===0;
   const na=allies.filter(a=>!a.dead).length;const count=boss?1+2+Math.floor(n/3)+Math.floor(na*0.4):Math.min(3+Math.floor(n*1.1)+Math.floor(na*0.6),32);
@@ -20,11 +20,15 @@ function showUpgrades(){
   o.push({k:'vital',title:'Lebenskraft',d:'+25 max. Lebenspunkte und volle Heilung',badge:'Körper'});
   o.push({k:'gold',title:'Goldbeutel',d:'+'+(50+level*10)+' Gold für den Händler',badge:'Beute'});
   {const ub=Object.keys(BLADES).filter(k=>level+1>=BLADES[k].lvl);if(ub.length){const k=pick(ub);o.push({k:'blade',b:k,title:BLADES[k].n,d:'+15 aufgeladene Hiebe. '+BLADES[k].d,badge:'Schwertkraft'});}}
-  const pickd=shuffle(o).slice(0,3);let chosen=false;
-  $('cards').innerHTML=pickd.map((c,i)=>{const b=c.k==='armor'?`<span class="tier" style="background:${TIER[c.t].b}">${TIER[c.t].n}</span>`:`<span class="tier" style="background:#e9e0cf">${c.badge}</span>`;
+  const relicCard=k=>({k:'relic',r:k,title:RELICS[k].i+' '+RELICS[k].n,d:RELICS[k].d,badge:'Relikt'});
+  const bossWon=level%5===0,rl=relicChoices(bossWon?3:1);let pickd;
+  if(bossWon&&rl.length>=2){pickd=rl.map(relicCard);$('upgSub').textContent='Boss besiegt! +'+P.bonus+' Gold Siegprämie. Wähle eines seiner Relikte und kaufe beim Händler ein.';}
+  else{if(rl.length)o.push(relicCard(rl[0]));pickd=shuffle(o).slice(0,3);}
+  let chosen=false;
+  $('cards').innerHTML=pickd.map((c,i)=>{const b=c.k==='armor'?`<span class="tier" style="background:${TIER[c.t].b}">${TIER[c.t].n}</span>`:`<span class="tier" style="background:${c.k==='relic'?'#d9bfff':'#e9e0cf'}">${c.badge}</span>`;
     return `<button class="card" data-i="${i}">${b}<span class="t">${c.title}</span><span class="d">${c.d}</span></button>`;}).join('');
   [...$('cards').children].forEach(btn=>btn.onclick=()=>{if(chosen)return;chosen=true;play('buy');const c=pickd[+btn.dataset.i];
-    if(c.k==='armor')P.slots[c.s]=c.t;else if(c.k==='sword')P.sword++;else if(c.k==='vital'){P.maxHp+=25;P.e.maxHp=P.maxHp;P.e.hp=P.maxHp;}else if(c.k==='blade'){P.blade[c.b]=Math.min(BLADES[c.b].max,P.blade[c.b]+15);if(!P.bladeSel)P.bladeSel=c.b;}else P.gold+=50+level*10;
+    if(c.k==='armor')P.slots[c.s]=c.t;else if(c.k==='sword')P.sword++;else if(c.k==='vital'){P.maxHp+=25;P.e.maxHp=P.maxHp;P.e.hp=P.maxHp;}else if(c.k==='blade'){P.blade[c.b]=Math.min(BLADES[c.b].max,P.blade[c.b]+15);if(!P.bladeSel)P.bladeSel=c.b;}else if(c.k==='relic')addRelic(c.r);else P.gold+=50+level*10;
     refreshPlayerGear();[...$('cards').children].forEach(x=>x.classList.add(x===btn?'chosen':'dim'));
     const nb=$('nextBtn');nb.disabled=false;nb.textContent='Weiter zu Level '+(level+1);renderShop();});
   const nb=$('nextBtn');nb.disabled=true;nb.textContent='Belohnung wählen';nb.onclick=()=>{if(!chosen)return;$('upg').classList.remove('on');startLevel(level+1);};
@@ -65,9 +69,9 @@ function renderShop(){
 }
 let best=0;try{best=+localStorage.getItem('swordly_best')||0;}catch(e){}
 function showBest(){$('best').textContent=best?'Bestes Ergebnis: Level '+best:'';}showBest();
-function gameOver(){state='over';play('gameover');$('abil').style.display='none';try{if(level>best){best=level;localStorage.setItem('swordly_best',best);}}catch(e){}
+function gameOver(){state='over';play('gameover');featsRunEnd();$('abil').style.display='none';try{if(level>best){best=level;localStorage.setItem('swordly_best',best);}}catch(e){}
   $('overTxt').textContent='Dein Kämpfer fiel in Level '+level+' nach '+kills+' Siegen.'+(best?' Bestes Ergebnis: Level '+best+'.':'');$('over').classList.add('on');}
-function startGame(){audioInit();kills=0;seenTypes.clear();toastQ.length=0;resetPlayer();$('menu').classList.remove('on');$('over').classList.remove('on');$('topbar').style.display='';
+function startGame(){audioInit();kills=0;seenTypes.clear();seenSkills.clear();featsRunStart();toastQ.length=0;resetPlayer();$('menu').classList.remove('on');$('over').classList.remove('on');$('topbar').style.display='';
   if(isTouch){$('touch').style.display='block';$('abil').classList.add('touch');}startLevel(1);}
 P.look=rollLook();resetPlayer();applyTheme();
 $('playBtn').onclick=startGame;$('againBtn').onclick=()=>{P.look=rollLook();startGame();};

@@ -16,4 +16,10 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .card:hover,.card:focus-visible{transform:translateY(-4px);border-color:var(--gold)}
 .card .t{font:900 19px Cinzel,serif;color:#fff;display:block;margin-bottom:4px}
 .card .d{font-size:14px;color:#d8cab0}
+#pauseRelics{display:grid;gap:6px;margin:12px auto 0;max-width:46ch;text-align:left;font-size:14px;color:#cdbfa6}
+#pauseRelics:empty{display:none}
+#pauseRelics b{color:#fff}
+#relicTxt{display:flex;gap:3px;font-size:16px;line-height:1}
+#relicTxt i{font-style:normal}
+#relicTxt i.used{opacity:.3;filter:grayscale(1)}
 .tier{display:inline-block;font:800 11px Inter;padding:2px 8px;border-radius:99px;margin-bottom:8px;color:#000}

@@ -10,7 +10,7 @@ function useCharge(){const k=P.bladeSel;P.blade[k]--;if(P.blade[k]<=0){P.blade[k
 const bladeOrbMat=new THREE.MeshBasicMaterial({color:0xd08aff,toneMapped:false});
 function bladeOrb(){const e=P.e,fv=fwd(e),w=new THREE.Group();const m=new THREE.Mesh(G.orb,bladeOrbMat);m.scale.setScalar(0.9);w.add(m);
   w.position.set(e.pos.x+fv.x*0.8,1.2*e.scale,e.pos.z+fv.z*0.8);scene.add(w);play('magic');
-  arrows.push({m:w,v:new V3(fv.x*14,0,fv.z*14),dmg:playerAtk().dmg*0.75,life:1.0,team:'ally',magic:true});}
+  arrows.push({m:w,v:new V3(fv.x*14,0,fv.z*14),dmg:playerAtk().dmg*0.75,life:1.0,team:'ally',magic:true,by:P.e});}
 let bolts=[];const boltMat=new THREE.LineBasicMaterial({color:0xfff27a,transparent:true,toneMapped:false});
 function boltLine(a,b){const pts=[],n=7;for(let i=0;i<=n;i++){const k=i/n,j=i>0&&i<n;pts.push(new V3(a.x+(b.x-a.x)*k+(j?rand(-.3,.3):0),1.2+(j?rand(-.35,.35):0),a.z+(b.z-a.z)*k+(j?rand(-.3,.3):0)));}
   const l=new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),boltMat.clone());scene.add(l);bolts.push({l,t:0.22});}
@@ -23,7 +23,7 @@ function bladeEffect(hits){const k=P.bladeSel;if(!k)return;let used=false;
     if(k==='fire')play('ignite');else if(k==='ice')play('chill');
     else{play('zap');const seen=new Set(hits),dmg=playerAtk().dmg*0.6;let from=hits[0];boltLine(P.e.pos,from.pos);
       for(let j=0;j<3;j++){let nb=null,bd=6;for(const t of enemies){if(t.dead||t.spawnT<1||seen.has(t))continue;const d=Math.hypot(t.pos.x-from.pos.x,t.pos.z-from.pos.z);if(d<bd){bd=d;nb=t;}}
-        if(!nb)break;boltLine(from.pos,nb.pos);seen.add(nb);applyDamage(nb,dmg,from.pos,3);sparks(new V3(nb.pos.x,1.2,nb.pos.z),0xfff27a,8);from=nb;}}}
+        if(!nb)break;boltLine(from.pos,nb.pos);seen.add(nb);applyDamage(nb,dmg,from.pos,3,P.e);sparks(new V3(nb.pos.x,1.2,nb.pos.z),0xfff27a,8);from=nb;}}}
   if(used)useCharge();}
 function updateBladeHud(){const b=document.querySelector('.ab[data-k=blade]'),any=bladeAny();b.classList.toggle('on',any);if(!any)return;const s=P.bladeSel;
   b.style.background=s?BLADES[s].bg:'linear-gradient(#9aa3ad,#4a525c)';$('bladeN').textContent=s?P.blade[s]+'×':'aus';$('bladeL').textContent=s?BLADES[s].s:'Klinge';}

@@ -2,7 +2,7 @@
 let fighters=[],enemies=[],allies=[],arrows=[],orbs=[],parts=[],texts=[],slashes=[],fires=[],waves=[];
 let state='menu',level=1,kills=0,clearT=-1,hitStop=0,shake=0,overT=-1;
 const P={e:null,maxHp:100,sword:0,slots:{},spd:1,look:null,dodgeT:0,dodgeCd:0,dodgeDir:new V3(),buffer:0,
-  gold:0,speedBuys:0,blade:{fire:0,ice:0,magic:0,bolt:0},bladeSel:null,bstock:{},hpBuys:0,ab:{fire:0,whirl:0,frost:0},abCd:{fire:0,whirl:0,frost:0},spinT:0,spinHits:[]};
+  gold:0,speedBuys:0,blade:{fire:0,ice:0,magic:0,bolt:0},bladeSel:null,bstock:{},hpBuys:0,ab:{fire:0,whirl:0,frost:0},abCd:{fire:0,whirl:0,frost:0},spinT:0,spinHits:[],relics:{}};
 const MAX_ALLIES=20;
 const ALLY={
   knappe:{n:'Knappe',w:'sword',hp:70,price:80,g:'Nahkampf',d:'Schwert und Schild, hält Gegner auf',gear:{helmet:['iron',0],chest:0,shield:0}},
@@ -56,11 +56,11 @@ function makeAlly(k){
   const a=entity(f,{ally:true,k:A.w,W,T,type:A.t||null,style:W.style,base:A.hp,hp:A.hp,maxHp:A.hp,armor:armorOf(slots),hasShield:slots.shield!=null,heavy:!!W.heavy,
     speed:5.0*(W.spd||1)*(T?clamp(T.spd,0.8,1.3):1),tdmg:T?T.dmg:1,windMul:1,dmgMul:1,name:A.n,slotIdx:allies.length,ranged:W.style==='bow'||A.w==='staff'});
   const bar=document.createElement('div');bar.className='ebar ally';bar.innerHTML='<i></i>';fx.appendChild(bar);a.bar=bar;
-  scaleAlly(a);const pp=P.e.pos;a.pos.set(pp.x+rand(-1.5,1.5),0,pp.z+2);allies.push(a);assignPosts();sparks(new V3(a.pos.x,1,a.pos.z),0x3ccf6a,14);return a;
+  scaleAlly(a);const pp=P.e.pos;a.pos.set(pp.x+rand(-1.5,1.5),0,pp.z+2);allies.push(a);if(allies.filter(x=>!x.dead).length>=10)unlock('army');assignPosts();sparks(new V3(a.pos.x,1,a.pos.z),0x3ccf6a,14);return a;
 }
 function scaleAlly(a){a.maxHp=Math.round(a.base*(1+0.14*(level-1)));a.hp=a.maxHp;a.dmgMul=1.3*(1+(level-1)*0.1)*(a.tdmg||1);if(a.baseSpeed==null)a.baseSpeed=a.speed;a.speed=a.baseSpeed;a.raged=false;}
 function removeAllies(){for(const a of allies){scene.remove(a.fig.root);a.bar&&a.bar.remove();}allies=[];}
-function resetPlayer(){fortReset();P.size=1;P.sizeBuys=0;P.maxHp=100;P.sword=0;P.spd=1;P.slots={};P.gold=60;P.speedBuys=0;P.blade={fire:0,ice:0,magic:0,bolt:0};P.bladeSel=null;P.bstock={};P.hpBuys=0;P.ab={fire:0,whirl:0,frost:0};P.abCd={fire:0,whirl:0,frost:0};P.spinT=0;removeAllies();for(const s in SLOTS)P.slots[s]=-1;P.dodgeT=0;P.dodgeCd=0;buildPlayer();P.e.pos.set(0,0,0);}
+function resetPlayer(){fortReset();P.size=1;P.sizeBuys=0;P.maxHp=100;P.sword=0;P.spd=1;P.slots={};P.gold=60;P.speedBuys=0;P.blade={fire:0,ice:0,magic:0,bolt:0};P.bladeSel=null;P.bstock={};P.hpBuys=0;P.ab={fire:0,whirl:0,frost:0};P.abCd={fire:0,whirl:0,frost:0};P.spinT=0;P.relics={};P.phoenixUsed=false;P.vamp=0;renderRelicHud();removeAllies();for(const s in SLOTS)P.slots[s]=-1;P.dodgeT=0;P.dodgeCd=0;buildPlayer();P.e.pos.set(0,0,0);}
 function playerAtk(){const t=P.sword,s=P.spd,z=P.size;return{style:'slash',dmg:(16+t*6)*(1+(z-1)*0.8),range:(2.25+t*0.15)*z,arc:2.2,wind:0.13/s,strike:0.1,rec:0.16/s,cd:0.05};}
 
 const NAMES1=['Grimbold','Krachzahn','Eisenfaust','Morgrul','Rostbart','Dornhelm','Skarbek','Ulfgar'];
@@ -83,7 +83,7 @@ function makeEnemy(l,boss,type){if(!boss&&type===undefined)type=pickType(l);cons
   const e=entity(f,{hp:Math.round(hp),maxHp:Math.round(hp),k,W,style:W.style,heavy:!!W.heavy||boss,boss,
     dmgMul:(1+(l-1)*0.075)*(T?T.dmg:1),speed:Math.min(T?6:4.6,(2.3+l*0.09)*(W.spd||1)*(T?T.spd:1)),windMul:Math.max(1.15,2.0-l*0.05),armor:armorOf(slots),T,type,ranged:W.style==='bow'||k==='staff',sa:rand(-0.2,0.2),
     name:boss?pick(NAMES1)+' '+pick(NAMES2):null});
-  e.hasShield=slots.shield!=null;
+  e.hasShield=slots.shield!=null;if(boss)e.kit=bossKit(l);
   const bar=document.createElement('div');bar.className='ebar'+(boss?' boss':'');bar.innerHTML='<i></i>';bar.style.display='none';fx.appendChild(bar);e.bar=bar;
   if(boss){const nm=document.createElement('div');nm.className='ename';nm.textContent=e.name;nm.style.display='none';fx.appendChild(nm);e.nameEl=nm;}
   else if(T&&T.label){const nm=document.createElement('div');nm.className='ename t';nm.textContent=T.n;nm.style.display='none';fx.appendChild(nm);e.nameEl=nm;}

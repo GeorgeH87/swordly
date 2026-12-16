@@ -1,5 +1,8 @@
 // ===== Nachschub-Wellen
 let wave={left:0,t:0,pend:[]};
+// Gegner pro Level wachsen ohne Obergrenze – auch gleichzeitig; im Zweifel begrenzt die Leistung des Geräts.
+// Leicht abflachende Kurve – Level 10 ≈ 23, Level 150 ≈ 177 Gegner; Boss-Level haben die Hälfte
+function levelTotal(n,na){const c=6+2.4*Math.pow(n,0.852);return Math.floor(n%5===0?c*0.5:c)+Math.floor(na*0.5);}
 function waveMarker(x,z){const g=new THREE.Group();g.position.set(x,0,z);
   const ring=new THREE.Mesh(G.ring,new THREE.MeshBasicMaterial({color:0xff3a1a,transparent:true,opacity:.85,depthWrite:false,side:THREE.DoubleSide}));ring.rotation.x=-Math.PI/2;ring.position.y=0.05;ring.scale.setScalar(2.4);g.add(ring);
   const beam=new THREE.Mesh(G.cyl,new THREE.MeshBasicMaterial({color:0xff4a1a,transparent:true,opacity:.22,blending:THREE.AdditiveBlending,depthWrite:false,toneMapped:false}));beam.scale.set(0.9,9,0.9);beam.position.y=4.5;g.add(beam);
@@ -8,7 +11,7 @@ function spawnGroup(x,z,n){for(let i=0;i<n;i++){const e=makeEnemy(level,false);c
   e.spawnT=-i*0.22;e.fig.root.visible=false;enemies.push(e);noteType(e);}}
 function updateWaves(dt){const alive=enemies.filter(e=>!e.dead).length;
   if(wave.left>0){wave.t-=dt;if(alive<=2)wave.t=Math.min(wave.t,2.5);
-    if(wave.t<=0&&alive<30){const n=Math.min(wave.left,randi(3,4+Math.floor(level/3)));wave.left-=n;wave.t=Math.max(5,rand(8.5,11)-level*0.3);let x=0,z=R-1.4;
+    if(wave.t<=0){const n=Math.min(wave.left,randi(3,4+Math.floor(level/3)));wave.left-=n;wave.t=Math.max(5,rand(8.5,11)-level*0.3);let x=0,z=R-1.4;
       for(let k=0;k<25;k++){const a=rand(0,Math.PI*2);x=Math.sin(a)*(R-1.4);z=Math.cos(a)*(R-1.4);if(Math.hypot(x-P.e.pos.x,z-P.e.pos.z)>7&&(!fort.on||Math.hypot(x-fort.x,z-fort.z)>FT.rOut+2.5))break;}
       wave.pend.push({x,z,n,t:1.8,g:waveMarker(x,z)});play('horn');toast('Verstärkung naht! +'+n+' Gegner');}}
   const k=performance.now()/1000;
@@ -17,9 +20,9 @@ function updateWaves(dt){const alive=enemies.filter(e=>!e.dead).length;
   wave.pend=wave.pend.filter(p=>p.t>0);}
 
 function startLevel(n){
-  clearField();level=n;const th=applyTheme();const boss=n%5===0;
+  clearField();level=n;featsLevelStart();const th=applyTheme();const boss=n%5===0;
   const na=allies.filter(a=>!a.dead).length;
-  const total=boss?4+Math.floor(n/1.8)+Math.floor(na*0.5):Math.min(6+Math.floor(n*1.7)+Math.floor(na*0.5),56);
+  const total=levelTotal(n,na);
   const init=Math.min(total,Math.max(3,Math.ceil(total*0.45)));
   for(let i=0;i<init;i++){const e=makeEnemy(n,boss&&i===0);let x,z,tries=0;
     do{const a=rand(0,Math.PI*2),r=rand(R*0.5,R*0.88);x=Math.sin(a)*r;z=Math.cos(a)*r;tries++;}
@@ -28,8 +31,8 @@ function startLevel(n){
   wave={left:total-init,t:7,pend:[]};
   allies.forEach((a,i)=>{scaleAlly(a);a.kb.set(0,0,0);a.slow=0;a.state='idle';if(a.post!=null)return;
     a.pos.set(P.e.pos.x+(i%5-2)*1.3,0,P.e.pos.z+2+Math.floor(i/5)*1.3);clampArena(a.pos);if(fort.on)fortCollide(a,true);});
-  assignPosts();spawnChest();if(n<=2)toast('Irgendwo in der Arena steht eine Schatztruhe – hol sie dir!');
-  const bossE=enemies.find(e=>e.boss);banner('Level '+n,bossE?'Boss: '+bossE.name:th.n+' · '+total+' Gegner');clearT=-1;state='play';
+  assignPosts();spawnChest();if(hasRelic('karte'))spawnChest();relicLevelStart();if(n<=2)toast('Irgendwo in der Arena steht eine Schatztruhe – hol sie dir!');
+  const bossE=enemies.find(e=>e.boss);banner('Level '+n,bossE?'Boss: '+bossE.name+' · '+bossSkillNames(bossE):th.n+' · '+total+' Gegner');clearT=-1;state='play';
   if(SFX.ctx){setAmbSound(env.cur);setTimeout(()=>play(bossE?'boss':'horn'),300);}
 }
 function updateEnemy(e,dt){
@@ -47,6 +50,7 @@ function updateEnemy(e,dt){
     if(Math.random()<0.6)sparks(new V3(e.pos.x,1.7*e.scale,e.pos.z),0xffb030,1);
     if(e.fuse<=0){explode(e);kill(e);}animate(e,dt);return;}
   if(e.T&&e.T.heal)shamanHeal(e,dt);
+  if(e.kit&&bossUpdate(e,dt)){clampArena(e.pos,e.radius);if(fort.on)fortCollide(e,false);return;}
   const fOn=fort.on;const foe=e.ally?allyFoe(e):nearestFoe(e);
   let mx=0,mz=0;
   if(!foe){

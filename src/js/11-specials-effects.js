@@ -1,21 +1,22 @@
 // ===== Specials
 function castFire(){play('fire');const e=P.e,l=P.ab.fire,f=fwd(e);const c=new V3(e.pos.x+f.x*2.3,0,e.pos.z+f.z*2.3);clampArena(c,1);
-  const r=2+0.5*l,g=new THREE.Group();g.position.copy(c);scene.add(g);
+  makeFire(c,2+0.5*l,10+l*5,5,7+6*l+level*1.2);sparks(new V3(c.x,0.5,c.z),0xff8a2a,18);shake=0.15;
+  e.atk={...playerAtk(),strike:0.15,rec:0.15,cd:0};e.state='strike';e.stateT=0;}
+function makeFire(c,r,n,t,dps){const g=new THREE.Group();g.position.copy(c);scene.add(g);
   const disc=new THREE.Mesh(new THREE.CircleGeometry(r,32),new THREE.MeshBasicMaterial({color:0xff5a10,transparent:true,opacity:0.4,depthWrite:false}));disc.rotation.x=-Math.PI/2;disc.position.y=0.04;g.add(disc);
-  const fl=[];for(let i=0;i<10+l*5;i++){const a=rand(0,Math.PI*2),d=Math.sqrt(Math.random())*r*0.9;
+  const fl=[];for(let i=0;i<n;i++){const a=rand(0,Math.PI*2),d=Math.sqrt(Math.random())*r*0.9;
     const m=new THREE.Mesh(G.cone,new THREE.MeshBasicMaterial({color:pick([0xff7a1a,0xffb22a,0xff4a10,0xffd84a]),transparent:true,opacity:0.9}));
     m.position.set(Math.sin(a)*d,0.3,Math.cos(a)*d);m.userData.s=rand(0.18,0.32);g.add(m);fl.push(m);}
-  fires.push({g,disc,fl,c,r,t:5,tick:0,dps:7+6*l+level*1.2});sparks(new V3(c.x,0.5,c.z),0xff8a2a,18);shake=0.15;
-  e.atk={...playerAtk(),strike:0.15,rec:0.15,cd:0};e.state='strike';e.stateT=0;}
+  fires.push({g,disc,fl,c,r,t,tick:0,dps});}
 function castWhirl(){play('whirl');const e=P.e;P.spinT=0.5;P.spinHits=[0.12,0.34];e.invuln=Math.max(e.invuln,0.2);e.state='idle';}
-function whirlHit(){const e=P.e,a=playerAtk(),l=P.ab.whirl,reach=a.range+0.7;addSlash(e,reach,Math.PI*2-0.01);let hit=false;
-  for(const t of enemies){if(t.dead||t.spawnT<1)continue;if(Math.hypot(t.pos.x-e.pos.x,t.pos.z-e.pos.z)<=reach+t.radius&&applyDamage(t,a.dmg*(0.8+0.3*l),e.pos,10))hit=true;}
-  if(hit)hitStop=0.05;}
+function whirlHit(){const e=P.e,a=playerAtk(),l=P.ab.whirl,reach=a.range+0.7;addSlash(e,reach,Math.PI*2-0.01);let hit=false,n=0;
+  for(const t of enemies){if(t.dead||t.spawnT<1)continue;if(Math.hypot(t.pos.x-e.pos.x,t.pos.z-e.pos.z)<=reach+t.radius&&applyDamage(t,a.dmg*(0.8+0.3*l),e.pos,10,e)){hit=true;if(t.dead)n++;}}
+  if(hit)hitStop=0.05;featSwing(n);}
 function castFrost(){play('frost');const e=P.e,l=P.ab.frost,r=5.5+l;
   const m=new THREE.Mesh(new THREE.RingGeometry(0.85,1,48),new THREE.MeshBasicMaterial({color:0x9fe6ff,transparent:true,opacity:0.8,side:THREE.DoubleSide,depthWrite:false}));
   m.rotation.x=-Math.PI/2;m.position.set(e.pos.x,0.1,e.pos.z);scene.add(m);waves.push({m,r,t:0});
   for(let i=0;i<20;i++){const a=i/20*Math.PI*2;sparks(new V3(e.pos.x+Math.sin(a)*2,0.4,e.pos.z+Math.cos(a)*2),0xbff0ff,1);}
-  for(const t of enemies){if(t.dead||t.spawnT<1)continue;if(Math.hypot(t.pos.x-e.pos.x,t.pos.z-e.pos.z)<=r+t.radius){applyDamage(t,8+6*l+level,e.pos,4);t.slow=2.5+l;}}
+  for(const t of enemies){if(t.dead||t.spawnT<1)continue;if(Math.hypot(t.pos.x-e.pos.x,t.pos.z-e.pos.z)<=r+t.radius){applyDamage(t,8+6*l+level,e.pos,4,e);t.slow=2.5+l;}}
   shake=0.2;e.atk={...playerAtk(),strike:0.15,rec:0.2,cd:0};e.state='strike';e.stateT=0;}
 function tryAbility(k){if(k==='fort'){tryBuildFort();return;}if(k==='blade'){cycleBlade();return;}const e=P.e;if(state!=='play'||e.dead||P.ab[k]<=0||P.abCd[k]>0||P.dodgeT>0||P.spinT>0)return;
   if(k==='fire')castFire();else if(k==='whirl')castWhirl();else castFrost();P.abCd[k]=ABIL[k].cd[P.ab[k]];}
@@ -23,8 +24,8 @@ function updateSpecials(dt){
   for(const f of fires){f.t-=dt;f.tick-=dt;const fade=Math.min(1,f.t);
     for(const m of f.fl){const s=m.userData.s*fade;m.scale.set(s,s*rand(2,3.6),s);m.position.y=m.scale.y*0.5;}f.disc.material.opacity=0.4*fade;
     if(f.tick<=0){f.tick=0.4;for(const t of enemies){if(t.dead||t.spawnT<1)continue;if(Math.hypot(t.pos.x-f.c.x,t.pos.z-f.c.z)<=f.r+t.radius){t.burn=2.5;t.burnDps=f.dps*0.5;dot(t,f.dps*0.4,'#ff9a3a');}}}
-    if(f.t<=0)scene.remove(f.g);}
-  fires=fires.filter(f=>f.t>0);
+    if(f.t<=0){scene.remove(f.g);f.disc.geometry.dispose();f.g.traverse(o=>{if(o.material)o.material.dispose();});}}
+  fires=fires.filter(f=>f.t>0);relicTick(dt);
   for(const w of waves){w.t+=dt;const k=Math.min(1,w.t/0.4);w.m.scale.setScalar(0.5+k*w.r);w.m.material.opacity=0.8*(1-k);if(k>=1)scene.remove(w.m);}
   waves=waves.filter(w=>w.t<0.4);
   for(const t of enemies){if(t.dead)continue;if(t.burn>0){t.burn-=dt;t.burnTick=(t.burnTick||0)-dt;
@@ -36,7 +37,7 @@ function fireArrow(e){if(e.k==='staff'){fireOrb(e);return;}play('bow',e.pos,0.05
   const g=new THREE.Group();g.add(M(G.cyl,mat(0x7a5a3a),0.014,0.75,0.014));g.add(M(G.cone4,mat(0xaaaaaa),0.035,0.12,0.035,0,0.42,0));
   g.add(M(G.box,mat(0xeeeeee),0.005,0.12,0.06,0,-0.32,0));g.rotation.x=Math.PI/2;
   const w=new THREE.Group();w.add(g);const fv=fwd(e);w.position.set(e.pos.x+fv.x*0.6,(e.pos.y||0)+1.45*e.scale,e.pos.z+fv.z*0.6);w.rotation.y=e.facing;scene.add(w);
-  arrows.push({m:w,v:new V3(fv.x*15,0,fv.z*15),dmg:e.atk.dmg,life:2,team:e.ally?'ally':'enemy'});
+  arrows.push({m:w,v:new V3(fv.x*15,0,fv.z*15),dmg:e.atk.dmg,life:2,team:e.ally?'ally':'enemy',by:e});
 }
 const slashGeo=new Map(),slashPool=[];
 for(let i=0;i<28;i++){const m=new THREE.Mesh(G.ring,new THREE.MeshBasicMaterial({transparent:true,opacity:0,side:THREE.DoubleSide,depthWrite:false}));m.rotation.x=-Math.PI/2;

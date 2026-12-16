@@ -10,15 +10,16 @@ function spawnChest(){let x=0,z=0;for(let k=0;k<30;k++){const a=rand(0,Math.PI*2
   const lid=new THREE.Group();lid.position.set(0,0.5,-0.3);lid.add(M(G.box,wood,0.9,0.22,0.6,0,0.11,0.3));lid.add(M(G.box,gold,0.12,0.24,0.62,0,0.11,0.3));g.add(lid);
   const gm=new THREE.SpriteMaterial({map:dotTex,color:0xffd060,blending:THREE.AdditiveBlending,transparent:true,depthWrite:false,opacity:.5}),gl=new THREE.Sprite(gm);gl.scale.setScalar(2.6);gl.position.y=0.7;g.add(gl);
   g.position.set(x,0,z);g.rotation.y=rand(0,6);scene.add(g);loot.push({g,lid,gl,chest:true,val:Math.round(30+level*9),t:0,open:0,mats:[wood,gold,gm]});}
-function collect(l){P.gold+=l.val;play('coin');floatText(new V3(l.g.position.x,1.6,l.g.position.z),'+'+l.val+' Gold','#f0b93a',l.chest?24:16);
-  if(l.chest){sparks(new V3(l.g.position.x,0.8,l.g.position.z),0xffd060,22);toast('Schatztruhe! +'+l.val+' Gold');play('buy');}else l.done=true;}
+function lootVal(l){return Math.round(l.val*(hasRelic('gier')?1.5:1));}
+function collect(l){const v=lootVal(l);P.gold+=v;play('coin');floatText(new V3(l.g.position.x,1.6,l.g.position.z),'+'+v+' Gold','#f0b93a',l.chest?24:16);
+  if(l.chest){sparks(new V3(l.g.position.x,0.8,l.g.position.z),0xffd060,22);toast('Schatztruhe! +'+v+' Gold');featChest();play('buy');}else l.done=true;}
 function updateLoot(dt){const p=P.e.pos;for(const l of loot){if(l.done)continue;l.t+=dt;const d=Math.hypot(l.g.position.x-p.x,l.g.position.z-p.z);
     if(l.coin){l.g.rotation.y+=dt*3;l.g.position.y=0.05+Math.abs(Math.sin(l.t*4))*0.08;
-      if(!P.e.dead&&d<3.4){const k=Math.min(1,dt*7);l.g.position.x+=(p.x-l.g.position.x)*k;l.g.position.z+=(p.z-l.g.position.z)*k;}
+      if(!P.e.dead&&d<(hasRelic('gier')?9:3.4)){const k=Math.min(1,dt*7);l.g.position.x+=(p.x-l.g.position.x)*k;l.g.position.z+=(p.z-l.g.position.z)*k;}
       if(!P.e.dead&&d<0.8)collect(l);}
     else if(l.open>0){l.open+=dt;l.lid.rotation.x=-Math.min(1,l.open*3)*1.9;l.gl.material.opacity=Math.max(0,0.5-l.open*0.3);if(l.open>3)l.done=true;}
     else{l.gl.material.opacity=0.3+Math.sin(l.t*3)*0.2;if(!P.e.dead&&d<1.5){l.open=0.001;collect(l);}}}
   loot=loot.filter(l=>{if(l.done){scene.remove(l.g);(l.mats||[]).forEach(m=>m.dispose());}return !l.done;});}
-function collectAllCoins(){let sum=0;for(const l of loot)if(l.coin&&!l.done){sum+=l.val;l.done=true;}if(sum){P.gold+=sum;toast('Liegengebliebene Münzen eingesammelt: +'+sum+' Gold');}}
+function collectAllCoins(){let sum=0;for(const l of loot)if(l.coin&&!l.done){sum+=lootVal(l);l.done=true;}if(sum){P.gold+=sum;toast('Liegengebliebene Münzen eingesammelt: +'+sum+' Gold');}}
 function clearLoot(){for(const l of loot){scene.remove(l.g);(l.mats||[]).forEach(m=>m.dispose());}loot=[];}
 

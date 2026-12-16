@@ -112,7 +112,7 @@ function updateFort(dt){if(!fort.on||!fort.g)return;
     if(s.flash>0){s.flash-=dt;const k=Math.max(0,s.flash/0.12)*0.35;for(const m of s.mats)m.emissive.setRGB(k,k*0.8,k*0.6);}}}
 function tryBuildFort(){if(state!=='play'||fort.on||P.e.dead)return;
   if(P.gold<FORT_COST){toast('Zu wenig Gold – die Festung kostet '+FORT_COST+' Gold');play('click');return;}
-  P.gold-=FORT_COST;placeFort(P.e.pos.x,P.e.pos.z,true);}
+  P.gold-=FORT_COST;placeFort(P.e.pos.x,P.e.pos.z,true);unlock('fort');}
 function fortShop(it){const g='Festung',t=fort.tier;
   if(!fort.on)it.push({g,title:'Festung errichten',d:'Steht ab dem nächsten Level in der Arenamitte. Im Kampf baust du sie mit Taste B direkt an deiner Position.',price:FORT_COST,ok:true,buy:()=>placeFort(0,0,false)});
   it.push({g,title:t<3?'Mauer verstärken: '+FT.n[t+1]:FT.n[3],d:t<3?FT.hp[t+1]+' statt '+FT.hp[t]+' LP je Mauerstück, '+Math.round(FT.arm[t+1]*100)+' % Schadensschutz, höhere Mauern. Repariert alles.':'Höchste Ausbaustufe erreicht',

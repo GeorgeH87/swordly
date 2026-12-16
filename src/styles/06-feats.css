@@ -1,0 +1,39 @@
+/* Kampf-Ansagen, Serien, Erfolge und Rekorde */
+#feat{position:absolute;left:0;right:0;top:max(96px,15%);text-align:center;opacity:0;transition:opacity .3s;text-shadow:0 3px 10px #000,0 0 2px #000;padding:0 16px}
+#feat.on{opacity:1}
+#feat.pop{animation:featpop .35s cubic-bezier(.2,1.6,.4,1)}
+#feat b{display:block;font:900 clamp(28px,6vw,46px)/1.05 Cinzel,serif;color:var(--gold)}
+#feat span{font:700 16px Inter;color:#ffe3a0}
+#feat.multi b{color:#ff8a4a}
+#feat.rec b{color:#fff;text-shadow:0 0 18px var(--gold),0 3px 10px #000}
+#feat.combo b{color:#ffd56a}
+@keyframes featpop{from{transform:scale(.5);opacity:0}to{transform:scale(1);opacity:1}}
+#combo{position:absolute;right:max(12px,env(safe-area-inset-right));top:40%;width:120px;opacity:0;transition:opacity .3s;text-align:right}
+#combo b{display:block;font:900 22px Cinzel,serif;color:var(--gold);text-shadow:0 2px 6px #000}
+#combo i{display:block;height:5px;margin-left:auto;border-radius:3px;background:var(--gold);box-shadow:0 0 6px rgba(240,185,58,.7)}
+#achPop{position:fixed;z-index:12;pointer-events:none;left:max(12px,env(safe-area-inset-left));top:max(110px,18%);display:flex;flex-direction:column;gap:8px;width:min(300px,calc(100vw - 24px))}
+.achcard{display:flex;gap:10px;align-items:center;background:var(--panel);border:2px solid var(--gold);border-radius:12px;padding:10px 12px;box-shadow:0 6px 20px rgba(0,0,0,.5);animation:achin .4s ease-out;transition:opacity .4s,transform .4s}
+.achcard.out{opacity:0;transform:translateX(-30px)}
+.achcard>i{font-style:normal;font-size:30px;line-height:1}
+.achcard small{display:block;font:800 11px Inter;color:var(--gold);text-transform:uppercase;letter-spacing:.06em}
+.achcard b{display:block;font:900 16px Cinzel,serif;color:#fff}
+.achcard span{font-size:13px;color:#d8cab0}
+@keyframes achin{from{opacity:0;transform:translateX(-40px)}to{opacity:1;transform:none}}
+#upgStats,#overFeats{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:8px auto 0;max-width:560px}
+#upgStats span,#overFeats span{font:600 13px Inter;background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:99px;padding:3px 10px;color:#e6d9c2}
+#upgStats span.rec{border-color:var(--gold);color:#fff;background:rgba(120,80,10,.55)}
+#upgStats em{font-style:normal;font-weight:800;color:var(--gold)}
+#overFeats b{flex-basis:100%;font:900 15px Cinzel,serif;color:var(--gold);margin-top:6px}
+#overFeats:empty,#upgStats:empty{display:none}
+#feats .box{max-height:100%;overflow:auto}
+#featsList{text-align:left}
+#featsList h3{font:900 18px Cinzel,serif;color:var(--gold);margin:16px 0 8px}
+.frecs{display:grid;gap:4px}
+.frec{display:flex;justify-content:space-between;gap:12px;font-size:14px;padding:6px 10px;background:var(--panel);border:1px solid var(--line);border-radius:8px}
+.frec b{color:#fff;white-space:nowrap}
+.fachs{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px}
+.fach{display:flex;gap:10px;align-items:center;padding:8px 10px;background:var(--panel);border:1px solid var(--line);border-radius:10px;opacity:.5}
+.fach.on{opacity:1;border-color:var(--gold)}
+.fach>i{font-style:normal;font-size:24px}
+.fach b{display:block;font:800 14px Inter;color:#fff}
+.fach span{font-size:12px;color:#cdbfa6}

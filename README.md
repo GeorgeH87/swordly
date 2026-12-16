@@ -41,12 +41,15 @@ Die JS-Module teilen sich **einen gemeinsamen Scope**: Der Build fügt sie in ei
 | `12-input` | Tastatur, Maus, Touch |
 | `13-update` | Update-Logik pro Frame |
 | `14-enemy-types` | Gegnertypen |
+| `14a-bosses` | Boss-Angriffe: Bodenstampfer, Sturmangriff, Wachen rufen, Zorn |
 | `15-fortress` | Festung |
 | `15a-blades` | Schwertkräfte (Feuer, Eis, Zauber, Blitz) |
 | `15b-loot` | Beute: Münzen, Schatztruhen |
+| `15c-relics` | Relikte: dauerhafte Sondereffekte für einen Durchlauf |
 | `16-waves` | Nachschub-Wellen |
 | `17-level-flow` | Level-Ablauf, Händler |
 | `18-audio` | Synthetischer Ton (Web Audio) |
+| `18a-feats` | Kampf-Ansagen (Mehrfachsiege, Serien), Rekorde und Erfolge, gespeichert im `localStorage` |
 | `19-pause` | Pause |
 | `20-loop` | Game-Loop |
 
