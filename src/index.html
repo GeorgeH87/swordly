@@ -14,7 +14,7 @@
   <div class="top" id="topbar" style="display:none">
     <div class="hpwrap">
       <div class="hpbar"><div class="hpfill" id="hpfill"></div><div class="hptxt" id="hptxt">100 / 100</div></div>
-      <div class="stats"><span class="coin" id="goldTxt">0</span><span id="armorTxt">Rüstung 0</span><span id="killTxt">Siege 0</span><span id="allyTxt"></span><span id="fortTxt"></span><span id="relicTxt"></span></div>
+      <div class="stats"><span id="lifeTxt"></span><span class="coin" id="goldTxt">0</span><span id="armorTxt">Rüstung 0</span><span id="killTxt">Siege 0</span><span id="allyTxt"></span><span id="fortTxt"></span><span id="relicTxt"></span></div>
     </div>
     <div class="rcol"><div class="hbtns"><button class="hb" id="muteBtn" aria-label="Ton an oder aus"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="wave" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/><path class="cross" d="M16 9l6 6M22 9l-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button><button class="hb" id="pauseBtn" aria-label="Pause"><svg viewBox="0 0 24 24" width="22" height="22"><rect x="6" y="5" width="4.2" height="14" rx="1" fill="currentColor"/><rect x="13.8" y="5" width="4.2" height="14" rx="1" fill="currentColor"/></svg></button></div>
     <div class="lvl" id="lvlTxt">Level 1<small id="enemyTxt">Gegner: 0</small></div></div>
@@ -43,6 +43,8 @@
     <div><b>Festung</b> B · Festungs-Knopf: Rückzugsort, Mauern nehmen Schaden</div>
     <div><b>Nachschub</b> Gegner strömen während des Kampfes nach</div>
     <div><b>Bosse</b> alle 5 Level, mit Spezialangriffen – roter Boden heißt: ausweichen!</div>
+    <div><b>Leben</b> 3 pro Durchlauf – danach ist Schluss</div>
+    <div><b>Checkpoints</b> alle 5–10 Level, gut versteckt – lauf über den Runenstein, um nach einem Sturz dort weiterzumachen</div>
     <div><b>Relikte</b> Belohnungen mit Sondereffekten, Bosse lassen drei zur Wahl</div>
   </div>
   <p id="best" style="font-size:14px;color:#b9a98c"></p>
@@ -66,6 +68,11 @@
   <div id="pauseRelics"></div>
   <div class="btns"><button id="resumeBtn">Weiterkämpfen</button><button class="alt" id="muteBtn2"><span class="muteLbl">Ton aus</span></button><button class="alt" id="menuBtn">Zum Hauptmenü</button></div>
   <p style="font-size:14px;color:#b9a98c">Taste P oder Esc pausiert und setzt fort.</p>
+</div></div>
+<div class="ov" id="lost"><div class="box">
+  <h2>Leben verloren</h2>
+  <p id="lostTxt"></p>
+  <div class="btns"><button id="lostBtn">Weiter</button><button class="alt" id="giveUpBtn">Aufgeben</button></div>
 </div></div>
 <div class="ov" id="over"><div class="box">
   <h2>Gefallen</h2>

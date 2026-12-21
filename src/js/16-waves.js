@@ -20,7 +20,7 @@ function updateWaves(dt){const alive=enemies.filter(e=>!e.dead).length;
   wave.pend=wave.pend.filter(p=>p.t>0);}
 
 function startLevel(n){
-  clearField();level=n;featsLevelStart();const th=applyTheme();const boss=n%5===0;
+  clearField();level=n;featsLevelStart();cpLevelStart(n);const th=applyTheme();const boss=n%5===0;
   const na=allies.filter(a=>!a.dead).length;
   const total=levelTotal(n,na);
   const init=Math.min(total,Math.max(3,Math.ceil(total*0.45)));

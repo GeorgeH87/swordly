@@ -94,7 +94,7 @@ function updateOverlay(dt){
     const cd=Math.max(0,P.abCd[k]),mx=ABIL[k].cd[l];b.querySelector('.cd').style.height=(cd/mx*100)+'%';b.querySelector('.cs').textContent=cd>0?Math.ceil(cd):'';});
   updateBladeHud();$('abil').style.display=(anyAb||!fort.on||bladeAny())?'flex':'none';
   const pe=P.e;$('hpfill').style.width=Math.max(0,pe.hp/pe.maxHp*100)+'%';$('hptxt').textContent=Math.max(0,Math.ceil(pe.hp))+' / '+pe.maxHp;
-  $('armorTxt').textContent='Rüstung '+pe.armor+' ('+Math.round(pe.armor/(pe.armor+30)*100)+'% Schutz)';$('killTxt').textContent='Siege '+kills;
+  $('armorTxt').textContent='Rüstung '+pe.armor+' ('+Math.round(pe.armor/(pe.armor+30)*100)+'% Schutz)';$('killTxt').textContent='Siege '+kills;$('lifeTxt').textContent=livesHtml();
   $('lvlTxt').firstChild.textContent='Level '+level;const inc=wave.left+wave.pend.reduce((s,p)=>s+p.n,0);$('enemyTxt').textContent='Gegner: '+enemies.filter(e=>!e.dead).length+(inc?' · Nachschub '+inc:'');updateFortOverlay();
 }
 

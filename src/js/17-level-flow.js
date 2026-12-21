@@ -2,7 +2,7 @@
 let bannerTO;
 function banner(t,s){$('bannerT').textContent=t;$('bannerS').textContent=s||'';const b=$('banner');b.style.opacity=1;clearTimeout(bannerTO);bannerTO=setTimeout(()=>b.style.opacity=0,2200);}
 function clearField(){for(const e of enemies){scene.remove(e.fig.root);e.bar&&e.bar.remove();e.nameEl&&e.nameEl.remove();}enemies=[];
-  for(const a of arrows)scene.remove(a.m);arrows=[];for(const p of wave.pend)scene.remove(p.g);wave={left:0,t:0,pend:[]};for(const f of fires)scene.remove(f.g);fires=[];for(const o of orbs)scene.remove(o.m);orbs=[];clearLoot();for(const b of bolts){scene.remove(b.l);b.l.geometry.dispose();b.l.material.dispose();}bolts=[];clearBossFx();}
+  for(const a of arrows)scene.remove(a.m);arrows=[];for(const p of wave.pend)scene.remove(p.g);wave={left:0,t:0,pend:[]};for(const f of fires)scene.remove(f.g);fires=[];for(const o of orbs)scene.remove(o.m);orbs=[];clearLoot();for(const b of bolts){scene.remove(b.l);b.l.geometry.dispose();b.l.material.dispose();}bolts=[];clearBossFx();clearCheckpoint();}
 function startLevelOld(n){
   clearField();level=n;const th=applyTheme();const boss=n%5===0;
   const na=allies.filter(a=>!a.dead).length;const count=boss?1+2+Math.floor(n/3)+Math.floor(na*0.4):Math.min(3+Math.floor(n*1.1)+Math.floor(na*0.6),32);
@@ -69,9 +69,9 @@ function renderShop(){
 }
 let best=0;try{best=+localStorage.getItem('swordly_best')||0;}catch(e){}
 function showBest(){$('best').textContent=best?'Bestes Ergebnis: Level '+best:'';}showBest();
-function gameOver(){state='over';play('gameover');featsRunEnd();$('abil').style.display='none';try{if(level>best){best=level;localStorage.setItem('swordly_best',best);}}catch(e){}
-  $('overTxt').textContent='Dein Kämpfer fiel in Level '+level+' nach '+kills+' Siegen.'+(best?' Bestes Ergebnis: Level '+best+'.':'');$('over').classList.add('on');}
-function startGame(){audioInit();kills=0;seenTypes.clear();seenSkills.clear();featsRunStart();toastQ.length=0;resetPlayer();$('menu').classList.remove('on');$('over').classList.remove('on');$('topbar').style.display='';
+function gameOver(){if(run.lives>0&&loseLife())return;state='over';play('gameover');featsRunEnd();$('abil').style.display='none';const pk=Math.max(level,run.peak);try{if(pk>best){best=pk;localStorage.setItem('swordly_best',best);}}catch(e){}
+  $('overTxt').textContent='Dein Kämpfer fiel in Level '+level+(pk>level?' (weitester Vorstoß: Level '+pk+')':'')+' nach '+kills+' Siegen.'+(best?' Bestes Ergebnis: Level '+best+'.':'');$('over').classList.add('on');}
+function startGame(){audioInit();kills=0;seenTypes.clear();seenSkills.clear();featsRunStart();runStart();toastQ.length=0;resetPlayer();$('menu').classList.remove('on');$('over').classList.remove('on');$('topbar').style.display='';
   if(isTouch){$('touch').style.display='block';$('abil').classList.add('touch');}startLevel(1);}
 P.look=rollLook();resetPlayer();applyTheme();
 $('playBtn').onclick=startGame;$('againBtn').onclick=()=>{P.look=rollLook();startGame();};

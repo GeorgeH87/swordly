@@ -46,6 +46,7 @@ Die JS-Module teilen sich **einen gemeinsamen Scope**: Der Build fügt sie in ei
 | `15a-blades` | Schwertkräfte (Feuer, Eis, Zauber, Blitz) |
 | `15b-loot` | Beute: Münzen, Schatztruhen |
 | `15c-relics` | Relikte: dauerhafte Sondereffekte für einen Durchlauf |
+| `15d-checkpoints` | 3 Leben, versteckte Checkpoints alle 5–10 Level, Neustart am Checkpoint |
 | `16-waves` | Nachschub-Wellen |
 | `17-level-flow` | Level-Ablauf, Händler |
 | `18-audio` | Synthetischer Ton (Web Audio) |

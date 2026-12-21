@@ -53,7 +53,7 @@ function makeAlly(k){
   const slots={};for(const s in A.gear){const g=A.gear[s];const t=Array.isArray(g)?g[1]:g;slots[s]=t;equip(f,s,{tier:t,style:Array.isArray(g)?g[0]:null,plume:P.look.cape,accent:P.look.cape});}
   if(T)styleType(f,T,A.t,slots,1,P.look.cape);
   equip(f,'cape',{color:P.look.cape});lightShadows(f);
-  const a=entity(f,{ally:true,k:A.w,W,T,type:A.t||null,style:W.style,base:A.hp,hp:A.hp,maxHp:A.hp,armor:armorOf(slots),hasShield:slots.shield!=null,heavy:!!W.heavy,
+  const a=entity(f,{ally:true,key:k,k:A.w,W,T,type:A.t||null,style:W.style,base:A.hp,hp:A.hp,maxHp:A.hp,armor:armorOf(slots),hasShield:slots.shield!=null,heavy:!!W.heavy,
     speed:5.0*(W.spd||1)*(T?clamp(T.spd,0.8,1.3):1),tdmg:T?T.dmg:1,windMul:1,dmgMul:1,name:A.n,slotIdx:allies.length,ranged:W.style==='bow'||A.w==='staff'});
   const bar=document.createElement('div');bar.className='ebar ally';bar.innerHTML='<i></i>';fx.appendChild(bar);a.bar=bar;
   scaleAlly(a);const pp=P.e.pos;a.pos.set(pp.x+rand(-1.5,1.5),0,pp.z+2);allies.push(a);if(allies.filter(x=>!x.dead).length>=10)unlock('army');assignPosts();sparks(new V3(a.pos.x,1,a.pos.z),0x3ccf6a,14);return a;
